@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Mail, Phone, MapPin, Send } from "lucide-react";
-
+import { useToast } from "@/hooks/use-toast";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -11,10 +11,10 @@ const fadeUp = {
 };
 
 export function Contact() {
+  const { t } = useLanguage();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.1 });
-
-
+  const { toast } = useToast();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [loading, setLoading] = useState(false);
 
@@ -24,29 +24,14 @@ export function Contact() {
     setTimeout(() => {
       setLoading(false);
       setForm({ name: "", email: "", message: "" });
-      toast({
-        title: "Message sent",
-        description: "Thank you for reaching out. We'll get back to you soon.",
-      });
+      toast({ title: t("contact.toastTitle"), description: t("contact.toastDesc") });
     }, 800);
   };
 
   const contacts = [
-    {
-      icon: Mail,
-      label: "Email",
-      lines: ["President: gwwapresident@org.bd", "Secretary: gwwasecretary@org.bd"],
-    },
-    {
-      icon: Phone,
-      label: "Phone",
-      lines: ["+8801817425045", "+8801619631624"],
-    },
-    {
-      icon: MapPin,
-      label: "Office",
-      lines: ["Rasulbagh, Mohakhali", "Dhaka, Bangladesh"],
-    },
+    { icon: Mail, labelKey: "contact.email", lines: ["gwwapresident@org.bd", "gwwasecretary@org.bd"] },
+    { icon: Phone, labelKey: "contact.phone", lines: ["+8801817425045", "+8801619631624"] },
+    { icon: MapPin, labelKey: "contact.office", lines: ["Rasulbagh, Mohakhali", "Dhaka, Bangladesh"] },
   ];
 
   return (
@@ -60,18 +45,15 @@ export function Contact() {
           transition={{ duration: 0.7 }}
         >
           <span className="text-sm font-medium tracking-widest text-primary uppercase block mb-4">
-            Reach Out
+            {t("contact.tag")}
           </span>
           <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground leading-tight">
-            Contact Us
+            {t("contact.headline")}
           </h2>
-          <p className="mt-4 text-muted-foreground max-w-xl text-sm">
-            We are always open to workers, partners, and supporters. Come visit us, call us, email us, or message us. Our door is open.
-          </p>
+          <p className="mt-4 text-muted-foreground max-w-xl text-sm">{t("contact.subheadline")}</p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-16">
-          {/* Contact Info */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -80,13 +62,13 @@ export function Contact() {
             className="space-y-8"
           >
             {contacts.map((contact) => (
-              <div key={contact.label} className="flex gap-5">
+              <div key={contact.labelKey} className="flex gap-5">
                 <div className="flex-shrink-0 w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center mt-0.5">
                   <contact.icon size={17} className="text-primary" />
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-1.5">
-                    {contact.label}
+                    {t(contact.labelKey)}
                   </h4>
                   {contact.lines.map((line) => (
                     <p key={line} className="text-sm text-foreground">{line}</p>
@@ -94,18 +76,14 @@ export function Contact() {
                 </div>
               </div>
             ))}
-
             <div className="pt-6 border-t border-border">
               <h4 className="text-xs font-semibold uppercase tracking-widest text-muted-foreground mb-3">
-                Follow Us
+                {t("contact.social")}
               </h4>
-              <p className="text-sm text-muted-foreground">
-                Follow us on our active social media channels for updates, campaigns, and workers' stories.
-              </p>
+              <p className="text-sm text-muted-foreground">{t("contact.socialDesc")}</p>
             </div>
           </motion.div>
 
-          {/* Contact Form */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
@@ -115,7 +93,7 @@ export function Contact() {
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
                 <label htmlFor="contact-name" className="block text-xs font-medium text-muted-foreground mb-1.5 uppercase tracking-wide">
-                  Your Name
+                  {t("contact.name")}
                 </label>
                 <input
                   id="contact-name"
@@ -125,12 +103,12 @@ export function Contact() {
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   className="w-full px-4 py-3 border border-border rounded-sm bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
-                  placeholder="Full name"
+                  placeholder={t("contact.namePlaceholder")}
                 />
               </div>
               <div>
                 <label htmlFor="contact-email" className="block text-xs font-medium text-muted-foreground mb-1.5 uppercase tracking-wide">
-                  Email Address
+                  {t("contact.emailLabel")}
                 </label>
                 <input
                   id="contact-email"
@@ -140,12 +118,12 @@ export function Contact() {
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   className="w-full px-4 py-3 border border-border rounded-sm bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors"
-                  placeholder="you@example.com"
+                  placeholder={t("contact.emailPlaceholder")}
                 />
               </div>
               <div>
                 <label htmlFor="contact-message" className="block text-xs font-medium text-muted-foreground mb-1.5 uppercase tracking-wide">
-                  Message
+                  {t("contact.message")}
                 </label>
                 <textarea
                   id="contact-message"
@@ -155,7 +133,7 @@ export function Contact() {
                   onChange={(e) => setForm({ ...form, message: e.target.value })}
                   rows={5}
                   className="w-full px-4 py-3 border border-border rounded-sm bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors resize-none"
-                  placeholder="How can we help you?"
+                  placeholder={t("contact.messagePlaceholder")}
                 />
               </div>
               <button
@@ -164,9 +142,9 @@ export function Contact() {
                 disabled={loading}
                 className="w-full flex items-center justify-center gap-2 px-6 py-3.5 bg-primary text-primary-foreground font-medium rounded-sm hover:bg-primary/90 transition-all disabled:opacity-60 disabled:cursor-not-allowed group"
               >
-                {loading ? "Sending..." : (
+                {loading ? t("contact.sending") : (
                   <>
-                    Send Message
+                    {t("contact.send")}
                     <Send size={15} className="group-hover:translate-x-1 transition-transform" />
                   </>
                 )}

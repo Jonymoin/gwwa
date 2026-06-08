@@ -1,54 +1,30 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
   visible: { opacity: 1, y: 0 },
 };
 
-const values = [
-  {
-    title: "Respect",
-    description: "We respect every worker equally, no matter race, religion, gender, caste, or job. Every person's dignity matters.",
-  },
-  {
-    title: "Integrity & Transparency",
-    description: "We act with honesty. Money and decisions are open and clear. No corruption, no hidden agendas.",
-  },
-  {
-    title: "Responsibility & Accountability",
-    description: "We take our work seriously. We are accountable to workers and to society for what we do and say.",
-  },
-  {
-    title: "Service & Empathy",
-    description: "We work with heart. We listen to workers' problems and try our best to help. We stand with the poor and vulnerable.",
-  },
-  {
-    title: "Unity & Collaboration",
-    description: "We stand together. Workers, leaders, employers, government, and partners — we build constructive relationships for change.",
-  },
-  {
-    title: "Justice & Equity",
-    description: "We fight against unfairness. We stand especially for women and children. We demand fair wages and decent work for all.",
-  },
-  {
-    title: "Professionalism",
-    description: "We do our work with care, skill, and discipline. We respect rules and take our responsibility seriously.",
-  },
+const visionKeys = [
+  "mv.vision1", "mv.vision2", "mv.vision3",
+  "mv.vision4", "mv.vision5", "mv.vision6",
 ];
 
-const visionPoints = [
-  "Earns fair wages that support their family",
-  "Works in safe, healthy workplaces",
-  "Can freely join or form a union without fear",
-  "Has equal opportunities, no matter gender or background",
-  "Lives with dignity, safety, and no discrimination",
-  "Can grow and develop their full potential",
+const valueKeys = [
+  { title: "values.v1.title", desc: "values.v1.desc" },
+  { title: "values.v2.title", desc: "values.v2.desc" },
+  { title: "values.v3.title", desc: "values.v3.desc" },
+  { title: "values.v4.title", desc: "values.v4.desc" },
+  { title: "values.v5.title", desc: "values.v5.desc" },
+  { title: "values.v6.title", desc: "values.v6.desc" },
+  { title: "values.v7.title", desc: "values.v7.desc" },
 ];
 
 export function MissionVisionValues() {
+  const { t } = useLanguage();
   const missionRef = useRef(null);
   const valuesRef = useRef(null);
   const missionInView = useInView(missionRef, { once: true, amount: 0.1 });
@@ -67,15 +43,14 @@ export function MissionVisionValues() {
             transition={{ duration: 0.7 }}
           >
             <span className="text-sm font-medium tracking-widest text-accent uppercase block mb-4">
-              Our Purpose
+              {t("mv.tag")}
             </span>
             <h2 className="text-4xl md:text-5xl font-serif font-bold leading-tight">
-              Mission &amp; Vision
+              {t("mv.headline")}
             </h2>
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-12">
-            {/* Mission */}
             <motion.div
               variants={fadeUp}
               initial="hidden"
@@ -84,17 +59,12 @@ export function MissionVisionValues() {
               className="bg-white/5 border border-white/10 rounded-sm p-8"
             >
               <div className="inline-block px-3 py-1 bg-primary/20 text-accent text-xs font-semibold uppercase tracking-widest rounded-sm mb-6">
-                Our Mission
+                {t("mv.missionBadge")}
               </div>
-              <p className="text-secondary-foreground/90 leading-relaxed mb-4">
-                We are here to protect workers' rights, strengthen our collective voice, and promote dignity, safety, and justice for all garment workers in Bangladesh.
-              </p>
-              <p className="text-secondary-foreground/70 leading-relaxed text-sm">
-                GWWA strives to be an independent, worker-led voice in the RMG sector, advocating and negotiating for better rights, better wages, better safety, and action on climate issues that affect our lives.
-              </p>
+              <p className="text-secondary-foreground/90 leading-relaxed mb-4">{t("mv.missionP1")}</p>
+              <p className="text-secondary-foreground/70 leading-relaxed text-sm">{t("mv.missionP2")}</p>
             </motion.div>
 
-            {/* Vision */}
             <motion.div
               variants={fadeUp}
               initial="hidden"
@@ -103,15 +73,13 @@ export function MissionVisionValues() {
               className="bg-white/5 border border-white/10 rounded-sm p-8"
             >
               <div className="inline-block px-3 py-1 bg-accent/20 text-accent text-xs font-semibold uppercase tracking-widest rounded-sm mb-6">
-                Our Vision
+                {t("mv.visionBadge")}
               </div>
-              <p className="text-secondary-foreground/80 leading-relaxed mb-6 text-sm">
-                We dream of a future where every garment worker:
-              </p>
+              <p className="text-secondary-foreground/80 leading-relaxed mb-6 text-sm">{t("mv.visionIntro")}</p>
               <ul className="space-y-3">
-                {visionPoints.map((point, i) => (
+                {visionKeys.map((key, i) => (
                   <motion.li
-                    key={point}
+                    key={key}
                     variants={fadeUp}
                     initial="hidden"
                     animate={missionInView ? "visible" : "hidden"}
@@ -119,13 +87,11 @@ export function MissionVisionValues() {
                     className="flex items-start gap-3 text-sm text-secondary-foreground/80"
                   >
                     <span className="mt-1.5 flex-shrink-0 w-1.5 h-1.5 rounded-full bg-accent" />
-                    {point}
+                    {t(key)}
                   </motion.li>
                 ))}
               </ul>
-              <p className="mt-6 text-xs text-secondary-foreground/50 italic">
-                This is not just a vision. This is what we are fighting for, together.
-              </p>
+              <p className="mt-6 text-xs text-secondary-foreground/50 italic">{t("mv.visionFootnote")}</p>
             </motion.div>
           </div>
         </div>
@@ -142,20 +108,20 @@ export function MissionVisionValues() {
             transition={{ duration: 0.7 }}
           >
             <span className="text-sm font-medium tracking-widest text-primary uppercase block mb-4">
-              What Guides Us
+              {t("values.tag")}
             </span>
             <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground leading-tight">
-              Our Values
+              {t("values.headline")}
             </h2>
             <p className="mt-4 text-muted-foreground max-w-xl mx-auto text-sm">
-              These values guide every one of us in GWWA — members, leaders, staff, and partners.
+              {t("values.subheadline")}
             </p>
           </motion.div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {values.map((value, i) => (
+            {valueKeys.map((v, i) => (
               <motion.div
-                key={value.title}
+                key={v.title}
                 variants={fadeUp}
                 initial="hidden"
                 animate={valuesInView ? "visible" : "hidden"}
@@ -163,8 +129,8 @@ export function MissionVisionValues() {
                 className="bg-background border border-border rounded-sm p-6 group hover:border-primary/40 hover:shadow-sm transition-all duration-300"
               >
                 <div className="w-8 h-1 bg-primary rounded-full mb-4 group-hover:w-12 transition-all duration-300" />
-                <h3 className="text-base font-serif font-bold text-foreground mb-2">{value.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{value.description}</p>
+                <h3 className="text-base font-serif font-bold text-foreground mb-2">{t(v.title)}</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{t(v.desc)}</p>
               </motion.div>
             ))}
           </div>

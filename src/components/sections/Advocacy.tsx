@@ -1,51 +1,29 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { FileText, Megaphone, Globe, MessageSquare, Building2 } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
   visible: { opacity: 1, y: 0 },
 };
 
-const issues = [
-  { number: "1", title: "Simplifying trade union registration" },
-  { number: "2", title: "Ensuring fair wages" },
-  { number: "3", title: "Eliminating child labor" },
-  { number: "4", title: "Ending gender-based violence" },
-  { number: "5", title: "Preparing for climate crisis impacts on workers" },
+const issueKeys = [
+  "advocacy.issue1", "advocacy.issue2", "advocacy.issue3",
+  "advocacy.issue4", "advocacy.issue5",
 ];
 
-const methods = [
-  {
-    icon: FileText,
-    title: "Research & Policy",
-    description: "Prepare policy briefs, research, and charters of demand based on workers' realities.",
-  },
-  {
-    icon: Megaphone,
-    title: "Campaigns",
-    description: "Run advocacy campaigns to build public support and push for meaningful change.",
-  },
-  {
-    icon: Building2,
-    title: "Factory Advocacy",
-    description: "Advocate directly with factory management to improve wages, safety, and working conditions.",
-  },
-  {
-    icon: MessageSquare,
-    title: "Stakeholder Dialogue",
-    description: "Talk regularly with government, employers, brands, and NGOs to advance workers' interests.",
-  },
-  {
-    icon: Globe,
-    title: "National & International",
-    description: "Speak at national and international events and share updates via website and social media.",
-  },
+const methodData = [
+  { icon: FileText, titleKey: "advocacy.m1.title", descKey: "advocacy.m1.desc" },
+  { icon: Megaphone, titleKey: "advocacy.m2.title", descKey: "advocacy.m2.desc" },
+  { icon: Building2, titleKey: "advocacy.m3.title", descKey: "advocacy.m3.desc" },
+  { icon: MessageSquare, titleKey: "advocacy.m4.title", descKey: "advocacy.m4.desc" },
+  { icon: Globe, titleKey: "advocacy.m5.title", descKey: "advocacy.m5.desc" },
 ];
 
 export function Advocacy() {
+  const { t } = useLanguage();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.05 });
 
@@ -60,32 +38,29 @@ export function Advocacy() {
           transition={{ duration: 0.7 }}
         >
           <span className="text-sm font-medium tracking-widest text-primary uppercase block mb-4">
-            Our Voice
+            {t("advocacy.tag")}
           </span>
           <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground leading-tight max-w-2xl">
-            Advocacy &amp; Policy
+            {t("advocacy.headline")}
           </h2>
           <p className="mt-4 text-muted-foreground max-w-2xl text-sm leading-relaxed">
-            Advocacy is the heart of our work. Our voices must be heard where decisions are made — in factories, in government offices, and at the tables of brands and buyers. Our advocacy is by workers, for workers.
+            {t("advocacy.subheadline")}
           </p>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-16">
-          {/* Priority Issues */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
             transition={{ duration: 0.7, delay: 0.1 }}
           >
-            <h3 className="text-xl font-serif font-bold text-foreground mb-2">Five Priority Issues</h3>
-            <p className="text-sm text-muted-foreground mb-8">
-              Developed together with workers in a consultative workshop.
-            </p>
+            <h3 className="text-xl font-serif font-bold text-foreground mb-2">{t("advocacy.issues.title")}</h3>
+            <p className="text-sm text-muted-foreground mb-8">{t("advocacy.issues.subtitle")}</p>
             <div className="space-y-4">
-              {issues.map((issue, i) => (
+              {issueKeys.map((key, i) => (
                 <motion.div
-                  key={issue.number}
+                  key={key}
                   variants={fadeUp}
                   initial="hidden"
                   animate={isInView ? "visible" : "hidden"}
@@ -93,29 +68,26 @@ export function Advocacy() {
                   className="flex items-center gap-5 p-4 bg-background border border-border rounded-sm group hover:border-primary/40 hover:shadow-sm transition-all duration-300"
                 >
                   <span className="text-2xl font-serif font-bold text-primary/30 w-8 text-center flex-shrink-0 group-hover:text-primary/60 transition-colors">
-                    {issue.number}
+                    {i + 1}
                   </span>
-                  <p className="text-sm font-medium text-foreground">{issue.title}</p>
+                  <p className="text-sm font-medium text-foreground">{t(key)}</p>
                 </motion.div>
               ))}
             </div>
           </motion.div>
 
-          {/* How We Advocate */}
           <motion.div
             variants={fadeUp}
             initial="hidden"
             animate={isInView ? "visible" : "hidden"}
             transition={{ duration: 0.7, delay: 0.2 }}
           >
-            <h3 className="text-xl font-serif font-bold text-foreground mb-2">How We Advocate</h3>
-            <p className="text-sm text-muted-foreground mb-8">
-              Identify real problems workers face and understand their root causes.
-            </p>
+            <h3 className="text-xl font-serif font-bold text-foreground mb-2">{t("advocacy.how.title")}</h3>
+            <p className="text-sm text-muted-foreground mb-8">{t("advocacy.how.subtitle")}</p>
             <div className="space-y-5">
-              {methods.map((method, i) => (
+              {methodData.map((method, i) => (
                 <motion.div
-                  key={method.title}
+                  key={method.titleKey}
                   variants={fadeUp}
                   initial="hidden"
                   animate={isInView ? "visible" : "hidden"}
@@ -126,8 +98,8 @@ export function Advocacy() {
                     <method.icon size={16} className="text-primary" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-foreground mb-1">{method.title}</h4>
-                    <p className="text-sm text-muted-foreground leading-relaxed">{method.description}</p>
+                    <h4 className="text-sm font-semibold text-foreground mb-1">{t(method.titleKey)}</h4>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{t(method.descKey)}</p>
                   </div>
                 </motion.div>
               ))}

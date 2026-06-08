@@ -1,45 +1,28 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { ArrowRight, BookOpen, FileText, Newspaper } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
   visible: { opacity: 1, y: 0 },
 };
 
-const newsItems = [
-  {
-    tag: "Success Story",
-    date: "April 2025",
-    title: "Workers at Three Factories Win Fair Wage Negotiations",
-    excerpt: "GWWA members at three major garment factories in Dhaka secured a 22% wage increase after months of collective bargaining and advocacy.",
-    color: "bg-primary/10 text-primary",
-  },
-  {
-    tag: "Campaign",
-    date: "March 2025",
-    title: "16 Days of Activism: Standing Against Gender-Based Violence",
-    excerpt: "GWWA joined the global 16 Days of Activism campaign, organizing candlelight vigils, awareness sessions, and open discussions in factories across the industrial zones.",
-    color: "bg-accent/15 text-accent-foreground",
-  },
-  {
-    tag: "Announcement",
-    date: "February 2025",
-    title: "GWWA Presents at National Labor Policy Forum",
-    excerpt: "Our executive committee presented a charter of demands to policymakers at the National Labor Policy Forum, advocating for simplified trade union registration and climate-resilient workplaces.",
-    color: "bg-muted text-muted-foreground",
-  },
+const newsData = [
+  { tagKey: "news.n1.tag", dateKey: "news.n1.date", titleKey: "news.n1.title", excerptKey: "news.n1.excerpt", color: "bg-primary/10 text-primary" },
+  { tagKey: "news.n2.tag", dateKey: "news.n2.date", titleKey: "news.n2.title", excerptKey: "news.n2.excerpt", color: "bg-accent/15 text-accent-foreground" },
+  { tagKey: "news.n3.tag", dateKey: "news.n3.date", titleKey: "news.n3.title", excerptKey: "news.n3.excerpt", color: "bg-muted text-muted-foreground" },
 ];
 
-const resources = [
-  { icon: FileText, title: "Policy Briefs & Charters", desc: "Advocacy documents grounded in workers' realities" },
-  { icon: BookOpen, title: "Awareness Toolkits", desc: "Easy-language materials on rights, health, and safety" },
-  { icon: Newspaper, title: "Digital Content", desc: "Videos and visuals to share workers' messages" },
+const resourceData = [
+  { icon: FileText, titleKey: "news.r1.title", descKey: "news.r1.desc" },
+  { icon: BookOpen, titleKey: "news.r2.title", descKey: "news.r2.desc" },
+  { icon: Newspaper, titleKey: "news.r3.title", descKey: "news.r3.desc" },
 ];
 
 export function NewsAndResources() {
+  const { t } = useLanguage();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.05 });
 
@@ -54,21 +37,18 @@ export function NewsAndResources() {
           transition={{ duration: 0.7 }}
         >
           <span className="text-sm font-medium tracking-widest text-primary uppercase block mb-4">
-            Stay Connected
+            {t("news.tag")}
           </span>
           <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground leading-tight">
-            News &amp; Updates
+            {t("news.headline")}
           </h2>
-          <p className="mt-4 text-muted-foreground max-w-xl text-sm">
-            Real stories from our community — success, resilience, and the ongoing fight for dignity and justice.
-          </p>
+          <p className="mt-4 text-muted-foreground max-w-xl text-sm">{t("news.subheadline")}</p>
         </motion.div>
 
-        {/* News Cards */}
         <div className="grid md:grid-cols-3 gap-6 mb-20">
-          {newsItems.map((item, i) => (
+          {newsData.map((item, i) => (
             <motion.article
-              key={item.title}
+              key={item.titleKey}
               variants={fadeUp}
               initial="hidden"
               animate={isInView ? "visible" : "hidden"}
@@ -82,26 +62,25 @@ export function NewsAndResources() {
               <div className="p-6 flex flex-col flex-1">
                 <div className="flex items-center gap-3 mb-3">
                   <span className={`text-xs font-semibold px-2 py-0.5 rounded-sm ${item.color}`}>
-                    {item.tag}
+                    {t(item.tagKey)}
                   </span>
-                  <span className="text-xs text-muted-foreground">{item.date}</span>
+                  <span className="text-xs text-muted-foreground">{t(item.dateKey)}</span>
                 </div>
                 <h3 className="text-base font-serif font-bold text-foreground mb-2 leading-snug group-hover:text-primary transition-colors">
-                  {item.title}
+                  {t(item.titleKey)}
                 </h3>
-                <p className="text-sm text-muted-foreground leading-relaxed flex-1">{item.excerpt}</p>
+                <p className="text-sm text-muted-foreground leading-relaxed flex-1">{t(item.excerptKey)}</p>
                 <button
                   data-testid={`news-read-more-${i}`}
                   className="mt-4 flex items-center gap-1.5 text-xs font-semibold text-primary hover:gap-2.5 transition-all"
                 >
-                  Read more <ArrowRight size={12} />
+                  {t("news.readMore")} <ArrowRight size={12} />
                 </button>
               </div>
             </motion.article>
           ))}
         </div>
 
-        {/* Resources */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -112,22 +91,20 @@ export function NewsAndResources() {
           <div className="grid md:grid-cols-2 gap-10 items-center">
             <div>
               <span className="text-xs font-semibold tracking-widest text-accent uppercase block mb-3">
-                Knowledge is Power
+                {t("news.resources.tag")}
               </span>
-              <h3 className="text-3xl font-serif font-bold mb-4">Resources</h3>
-              <p className="text-secondary-foreground/70 text-sm leading-relaxed">
-                We make sure workers and communities can access simple, clear information about their rights, safety, and opportunities for a better future.
-              </p>
+              <h3 className="text-3xl font-serif font-bold mb-4">{t("news.resources.headline")}</h3>
+              <p className="text-secondary-foreground/70 text-sm leading-relaxed">{t("news.resources.desc")}</p>
             </div>
             <div className="space-y-5">
-              {resources.map((resource, i) => (
-                <div key={resource.title} className="flex items-start gap-4 group">
+              {resourceData.map((resource) => (
+                <div key={resource.titleKey} className="flex items-start gap-4 group">
                   <div className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 group-hover:bg-white/20 transition-colors mt-0.5">
                     <resource.icon size={16} className="text-accent" />
                   </div>
                   <div>
-                    <h4 className="text-sm font-semibold text-secondary-foreground mb-0.5">{resource.title}</h4>
-                    <p className="text-xs text-secondary-foreground/60">{resource.desc}</p>
+                    <h4 className="text-sm font-semibold text-secondary-foreground mb-0.5">{t(resource.titleKey)}</h4>
+                    <p className="text-xs text-secondary-foreground/60">{t(resource.descKey)}</p>
                   </div>
                 </div>
               ))}

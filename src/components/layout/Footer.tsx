@@ -1,16 +1,18 @@
 import React from "react";
-
-const navLinks = [
-  { name: "About", href: "#about" },
-  { name: "Mission & Vision", href: "#mission" },
-  { name: "Programs", href: "#programs" },
-  { name: "Advocacy", href: "#advocacy" },
-  { name: "News", href: "#news" },
-  { name: "Get Involved", href: "#get-involved" },
-  { name: "Contact", href: "#contact" },
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export function Footer() {
+  const { t } = useLanguage();
+
+  const navLinks = [
+    { nameKey: "nav.about", href: "#about" },
+    { nameKey: "nav.programs", href: "#programs" },
+    { nameKey: "nav.advocacy", href: "#advocacy" },
+    { nameKey: "nav.news", href: "#news" },
+    { nameKey: "nav.getInvolved", href: "#get-involved" },
+    { nameKey: "nav.contact", href: "#contact" },
+  ];
+
   const scrollToSection = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     const targetId = href.replace("#", "");
@@ -24,39 +26,36 @@ export function Footer() {
     <footer className="bg-secondary text-secondary-foreground py-16">
       <div className="container mx-auto px-6 md:px-12">
         <div className="grid md:grid-cols-3 gap-12 mb-12">
-          {/* Brand */}
           <div>
             <div className="font-serif font-bold text-2xl tracking-tighter text-secondary-foreground mb-3">
               GWWA
             </div>
             <p className="text-secondary-foreground/60 text-sm leading-relaxed max-w-xs">
-              Garment Workers Welfare Association — a worker-led grassroots organization fighting for dignity, rights, and justice in Bangladesh's garment industry.
+              {t("footer.tagline")}
             </p>
           </div>
 
-          {/* Links */}
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-widest text-secondary-foreground/50 mb-5">
-              Navigation
+              {t("footer.nav")}
             </h4>
             <nav className="grid grid-cols-2 gap-2">
               {navLinks.map((link) => (
                 <a
-                  key={link.name}
+                  key={link.nameKey}
                   href={link.href}
                   onClick={(e) => scrollToSection(e, link.href)}
                   className="text-sm text-secondary-foreground/70 hover:text-secondary-foreground transition-colors"
                 >
-                  {link.name}
+                  {t(link.nameKey)}
                 </a>
               ))}
             </nav>
           </div>
 
-          {/* Contact */}
           <div>
             <h4 className="text-xs font-semibold uppercase tracking-widest text-secondary-foreground/50 mb-5">
-              Contact
+              {t("footer.contact")}
             </h4>
             <div className="space-y-2 text-sm text-secondary-foreground/70">
               <p>gwwapresident@org.bd</p>
@@ -68,12 +67,8 @@ export function Footer() {
         </div>
 
         <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-secondary-foreground/40">
-            &copy; 2024 Garment Workers Welfare Association (GWWA). All rights reserved.
-          </p>
-          <p className="text-xs text-secondary-foreground/40">
-            Built by workers, for workers.
-          </p>
+          <p className="text-xs text-secondary-foreground/40">{t("footer.copyright")}</p>
+          <p className="text-xs text-secondary-foreground/40">{t("footer.builtBy")}</p>
         </div>
       </div>
     </footer>

@@ -1,67 +1,51 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { HardHat, HandHeart, Building, Heart, ArrowRight } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
   visible: { opacity: 1, y: 0 },
 };
 
-const groups = [
+const groupData = [
   {
     icon: HardHat,
-    audience: "For Workers",
+    titleKey: "involved.g1.title",
     color: "border-primary bg-primary/5",
     iconBg: "bg-primary/10",
     iconColor: "text-primary",
-    points: [
-      "Become a member of GWWA",
-      "Strengthen our collective voice for rights and justice",
-      "Join awareness programs, workshops, and advocacy actions",
-      "Share your story and your needs with us",
-    ],
+    pointKeys: ["involved.g1.p1", "involved.g1.p2", "involved.g1.p3", "involved.g1.p4"],
   },
   {
     icon: HandHeart,
-    audience: "For Individuals",
+    titleKey: "involved.g2.title",
     color: "border-border bg-background",
     iconBg: "bg-accent/10",
     iconColor: "text-accent-foreground",
-    points: [
-      "Volunteer your time, skills, and energy",
-      "Support our awareness programs and advocacy",
-      "Help spread the word among workers and communities",
-    ],
+    pointKeys: ["involved.g2.p1", "involved.g2.p2", "involved.g2.p3"],
   },
   {
     icon: Building,
-    audience: "For Organizations",
+    titleKey: "involved.g3.title",
     color: "border-border bg-background",
     iconBg: "bg-muted",
     iconColor: "text-muted-foreground",
-    points: [
-      "Partner with GWWA to reach more workers",
-      "Collaborate on advocacy campaigns and research",
-      "Support our emergency services and worker welfare",
-    ],
+    pointKeys: ["involved.g3.p1", "involved.g3.p2", "involved.g3.p3"],
   },
   {
     icon: Heart,
-    audience: "For Donors",
+    titleKey: "involved.g4.title",
     color: "border-border bg-background",
     iconBg: "bg-muted",
     iconColor: "text-muted-foreground",
-    points: [
-      "Donate to keep our programs and emergency support alive",
-      "Every contribution helps workers live with dignity",
-      "Support rights and justice for garment workers",
-    ],
+    pointKeys: ["involved.g4.p1", "involved.g4.p2", "involved.g4.p3"],
   },
 ];
 
 export function GetInvolved() {
+  const { t } = useLanguage();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.05 });
 
@@ -76,20 +60,20 @@ export function GetInvolved() {
           transition={{ duration: 0.7 }}
         >
           <span className="text-sm font-medium tracking-widest text-primary uppercase block mb-4">
-            Join the Movement
+            {t("involved.tag")}
           </span>
           <h2 className="text-4xl md:text-5xl font-serif font-bold text-foreground leading-tight mb-4">
-            Get Involved
+            {t("involved.headline")}
           </h2>
           <p className="text-muted-foreground max-w-xl mx-auto text-sm leading-relaxed">
-            GWWA lives because workers and supporters like you are part of it. This is our movement.
+            {t("involved.subheadline")}
           </p>
         </motion.div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-14">
-          {groups.map((group, i) => (
+          {groupData.map((group, i) => (
             <motion.div
-              key={group.audience}
+              key={group.titleKey}
               variants={fadeUp}
               initial="hidden"
               animate={isInView ? "visible" : "hidden"}
@@ -99,12 +83,12 @@ export function GetInvolved() {
               <div className={`w-10 h-10 rounded-full ${group.iconBg} flex items-center justify-center mb-5`}>
                 <group.icon size={18} className={group.iconColor} />
               </div>
-              <h3 className="text-base font-serif font-bold text-foreground mb-4">{group.audience}</h3>
+              <h3 className="text-base font-serif font-bold text-foreground mb-4">{t(group.titleKey)}</h3>
               <ul className="space-y-2 flex-1">
-                {group.points.map((point) => (
-                  <li key={point} className="flex items-start gap-2 text-sm text-muted-foreground">
+                {group.pointKeys.map((key) => (
+                  <li key={key} className="flex items-start gap-2 text-sm text-muted-foreground">
                     <span className="mt-2 flex-shrink-0 w-1 h-1 rounded-full bg-primary" />
-                    {point}
+                    {t(key)}
                   </li>
                 ))}
               </ul>
@@ -112,7 +96,6 @@ export function GetInvolved() {
           ))}
         </div>
 
-        {/* Donate CTA */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -120,15 +103,15 @@ export function GetInvolved() {
           transition={{ duration: 0.7, delay: 0.4 }}
           className="bg-primary text-primary-foreground rounded-sm p-10 md:p-14 text-center"
         >
-          <h3 className="text-3xl md:text-4xl font-serif font-bold mb-4">Stand With Us</h3>
+          <h3 className="text-3xl md:text-4xl font-serif font-bold mb-4">{t("involved.cta.headline")}</h3>
           <p className="text-primary-foreground/80 max-w-2xl mx-auto mb-8 text-sm leading-relaxed">
-            Your donation, time, and partnership help us expand awareness programs, provide emergency support when workers are in crisis, and strengthen advocacy at factory, national, and international levels. Together, we can ensure that every garment worker receives the dignity, rights, and justice they deserve.
+            {t("involved.cta.desc")}
           </p>
           <button
             data-testid="button-donate-now"
             className="inline-flex items-center gap-2 px-8 py-4 bg-white text-primary font-medium rounded-sm hover:bg-white/90 transition-all group shadow-lg"
           >
-            Donate Now
+            {t("involved.cta.button")}
             <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
           </button>
         </motion.div>
